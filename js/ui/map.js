@@ -79,8 +79,10 @@ export function createMap(el, opts = {}) {
   function clear() {
     for (const [ev, layer, fn] of handlers) map.off(ev, layer, fn);
     handlers.length = 0;
-    for (const l of layers) if (map.getLayer(l)) map.removeLayer(l);
-    for (const s of sources) if (map.getSource(s)) map.removeSource(s);
+    if (map.style) { // la carte a pu être détruite entre-temps (changement de page rapide)
+      for (const l of layers) if (map.getLayer(l)) map.removeLayer(l);
+      for (const s of sources) if (map.getSource(s)) map.removeSource(s);
+    }
     layers.clear(); sources.clear(); legend.hidden = true; legendSpec = null; popup.remove(); pinned.remove();
   }
   function on(ev, layer, fn) { map.on(ev, layer, fn); handlers.push([ev, layer, fn]); }

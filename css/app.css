@@ -360,3 +360,41 @@ nav.main a { white-space: nowrap; }
 .mapfilter input { margin: 0; }
 .topsearch { min-width: 150px; }
 .skinpick select, [data-skin] .skinpick select { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 6px 2px !important; }
+
+/* Téléphones et tablettes : rien ne dépasse de l'écran */
+select, input, textarea { max-width: 100%; }
+label.field { min-width: 0; }
+.chartcard header { flex-wrap: wrap; }
+.chartcard .tools { flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .topbar .in { gap: 8px; padding: 8px 12px; }
+  .brand { gap: 8px; font-size: .95rem; }
+  .brand .logo { width: 36px; height: 36px; }
+  .skinpick { height: 36px; }
+  .skinpick select { font-size: .8rem; max-width: 92px; }
+  .iconbtn { padding: 5px 8px; }
+  nav.main { top: 54px; }
+  .chartcard .tools { margin-left: 0; width: 100%; }
+  .pager { gap: 6px; }
+}
+@media (max-width: 400px) {
+  .brand > span:not(.logo), .brand > div { font-size: .85rem; }
+}
+.chartcard header > div:first-child { flex: 1 1 220px; min-width: 0; }
+.chartcard .tools { flex-shrink: 1; min-width: 0; max-width: 100%; justify-content: flex-end; }
+
+/* Explorer sur téléphone et tablette : filtres repliés derrière un bouton, les résultats d'abord */
+.filtertoggle { display: none; width: 100%; justify-content: space-between; }
+@media (max-width: 1050px) {
+  .filtertoggle { display: inline-flex; }
+  .filters:not(.open) > #ff, .filters:not(.open) > p { display: none; }
+  .filters:not(.open) { padding: 10px; }
+}
+
+/* Carte sur téléphone : légende et raccourcis outre-mer plus compacts, pour laisser voir la carte */
+@media (max-width: 720px) {
+  .maplegend { max-width: 150px; font-size: .66rem; padding: 5px 7px; left: 6px; bottom: 22px; }
+  .maplegend .ramp { height: 7px; }
+  .domjump { gap: 2px !important; }
+  .domjump button { font-size: .62rem; padding: 2px 5px; }
+}

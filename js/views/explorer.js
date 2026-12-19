@@ -53,9 +53,11 @@ export default async function explorer(root, ctx) {
   const years = []; for (let y = new Date().getFullYear() + 1; y >= 1990; y--) years.push(y);
   const sel = (name, opts, cur) => `<select name="${name}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${(cur || '') === v ? 'selected' : ''} data-label="${esc(l)}">${esc(l)}</option>`).join('')}</select>`;
 
+  const nActive = ['carte', 'maj', 'famille', 'format', 'maille', 'producteur', 'zone', 'org', 'licence'].filter(k => p[k]).length + (p.from || p.to ? 1 : 0);
   root.innerHTML = `
   <div class="explorer">
     <aside class="filters card pad" aria-label="Filtres">
+      <button type="button" class="btn filtertoggle" aria-expanded="false">⚙ Filtres et tri${nActive ? ` (${nActive})` : ''} <span aria-hidden="true">▾</span></button>
       <form id="ff">
         <label class="field">Mots-clés<input type="search" name="q" value="${esc(p.q || '')}" placeholder="titre, description, producteur…"></label>
         <label class="row mapfilter" style="flex-wrap:nowrap;gap:8px"><input type="checkbox" name="carte" value="1" ${p.carte ? 'checked' : ''}>Avec cartes</label>
@@ -88,6 +90,8 @@ export default async function explorer(root, ctx) {
   </div>`;
 
   const form = root.querySelector('#ff');
+  const ftog = root.querySelector('.filtertoggle');
+  ftog.onclick = () => { const o = root.querySelector('.filters').classList.toggle('open'); ftog.setAttribute('aria-expanded', o); };
   const submit = (extra = {}) => {
     const fd = Object.fromEntries(new FormData(form).entries());
     if (!fd.orgname) fd.org = '';
