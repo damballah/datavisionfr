@@ -1,5 +1,7 @@
 # DataVision France
 
+![DataVision France : explorer, comprendre et visualiser les jeux de données de data.gouv.fr](img/presentation.png)
+
 **Explorer · Comprendre · Visualiser** les jeux de données publics de [data.gouv.fr](https://www.data.gouv.fr).
 
 👉 **Utiliser le site : [damballah.github.io/datavisionfr](https://damballah.github.io/datavisionfr/)**
